@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>MuHaSOFT — официальный сайт</title>
+<style>
+html, body { margin:0; padding:0; height:100%; scroll-behavior: smooth; }
+body {
+    background: radial-gradient(circle at top, #2b1b3f, #12081f 60%);
+    color: #e6dcff;
+    font-family: Consolas, monospace;
+    overflow-x: hidden;
+}
+
+/* Заголовок */
+header {
+    position: fixed;
+    top:0; left:0; width:100%;
+    padding: 20px 40px;
+    background: rgba(30,15,50,0.85);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    z-index: 10;
+    border-bottom: 1px solid rgba(200,160,255,0.3);
+}
+header h1 { margin:0; font-size:32px; }
+
+/* Кнопка отзывы — справа */
+#reviewsBtn {
+    background: linear-gradient(135deg, #9a6bff, #6a3dff);
+    border:none; border-radius:6px;
+    padding:8px 14px;
+    color:#fff;
+    cursor:pointer;
+    transition:0.3s;
+    position: fixed;
+    top: 20px;
+    right: 20px;  /* переместили вправо */
+    z-index: 15;
+}
+#reviewsBtn:hover { transform: scale(1.05); filter: brightness(1.15); }
+
+main { max-width: 820px; margin: 120px auto 60px; padding: 0 40px; }
+
+/* Блоки */
+.box {
+    background: rgba(40,20,70,0.55);
+    border: 1px solid rgba(200,160,255,0.35);
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 30px;
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+.box.show { opacity: 1; transform: translateY(0); }
+
+/* Кнопка */
+button.action {
+    background: linear-gradient(135deg, #9a6bff, #6a3dff);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 15px 32px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+button.action:hover { filter: brightness(1.15); transform: scale(1.05); }
+button.action:active { transform: scale(0.95); }
+
+/* Снег */
+.snow {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 1;
+}
+.snow span {
+    position: absolute;
+    top: -10px; width:6px; height:6px;
+    background: rgba(255,255,255,0.8);
+    border-radius:50%;
+    animation: fall linear infinite;
+}
+@keyframes fall { to { transform: translateY(110vh); } }
+
+/* Отзывы справа */
+#reviews {
+    position: fixed;
+    top:60px; 
+    right:20px; 
+    width:300px;
+    background: rgba(50,25,80,0.95);
+    border:1px solid rgba(200,160,255,0.3);
+    border-radius:10px;
+    padding:15px;
+    backdrop-filter: blur(4px);
+    max-height: 400px;
+    overflow: hidden;
+    z-index: 15;
+}
+#reviews h3 { margin-top:0; font-size:18px; margin-bottom:10px; text-align:center; }
+.review-list { display:flex; flex-direction:column; gap:12px; position: relative; animation: scrollReviews 40s linear infinite; }
+.review { font-size:14px; background: rgba(255,255,255,0.05); padding:8px; border-radius:6px; }
+
+/* Анимация прокрутки отзывов бесконечно */
+@keyframes scrollReviews {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-50%); }
+    100% { transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow">
+<script>
+for (let i=0; i<120; i++){
+    const s = document.createElement('span');
+    s.style.left = Math.random()*100+'vw';
+    s.style.animationDuration = (5+Math.random()*10)+'s';
+    s.style.opacity = Math.random();
+    document.currentScript.parentElement.appendChild(s);
+}
+</script>
+</div>
+
+<header>
+    <h1>MuHaSOFT</h1>
+    <button id="reviewsBtn">Отзывы</button>
+</header>
+
+<main>
+<!-- Описание -->
+<div class="box">
+    <h2>Описание</h2>
+    <p>
+        Лучший софт на Rust Me в данный момент.<br>
+        Бесплатное обеспечение, в дальнейшем прогрессе станет платным.<br>
+        Почувствуй силу над игроками.<br>
+        Управляй игрой по‑новому: вижь всех вокруг, точное прицеливание, настрой визуалы под себя и почувствуй абсолютную власть над игровым миром.<br>
+        Простой интерфейс, мгновенные обновления и максимальная производительность.
+    </p>
+</div>
+
+<!-- Возможности -->
+<div class="box">
+    <h2>Возможности</h2>
+    <ul>
+        <li>Стабильная работа без вылетов</li>
+<li>Высокая производительность</li>
+        <li>Регулярные обновления</li>
+    </ul>
+</div>
+
+<!-- Функционал -->
+<div class="box">
+    <h2>Функционал</h2>
+    <ul>
+        <li><b>ESP</b> — отображение игроков, лута и объектов сквозь стены</li>
+        <li><b>Aim</b> — автоматическое наведение прицела на противников</li>
+        <li><b>Visuals</b> — настройка визуалов (боксы, линии, дистанция)</li>
+        <li><b>Custom Sky</b> — изменение цвета неба на любой по желанию</li>
+        <li><b>FOV Control</b> — настройка радиуса работы функций</li>
+        <li><b>Config System</b> — сохранение и загрузка конфигураций</li>
+    </ul>
+</div>
+
+<!-- Скачать -->
+<div class="box">
+    <h2>Скачать</h2>
+    <p>Версия: 1.0.0</p>
+    <button id="downloadBtn" class="action">Скачать MuHaSOFT</button>
+    <p style="font-size:12px; opacity:0.7; margin-top:10px;">
+        Возможны ложные срабатывания антивирусов
+    </p>
+</div>
+
+<footer>
+    © 2026 MuHaSOFT. All rights reserved.
+</footer>
+</main>
+
+<!-- Отзывы -->
+<div id="reviews" style="display:none;">
+    <h3>Отзывы пользователей</h3>
+    <div class="review-list">
+        <div class="review">Лучший чит, который я когда-либо использовал!</div>
+        <div class="review">ESP и Aim просто идеально, игра стала другой!</div>
+        <div class="review">Немного страшно, что так работает, но круто</div>
+        <div class="review">Просто супер, теперь я выигрываю все битвы</div>
+        <div class="review">Не все функции понял, но очень интересно</div>
+        <div class="review">Проблем с установкой не было, рекомендую</div>
+        <div class="review">Некоторые моменты могли быть лучше, но в целом класс</div>
+        <div class="review">Очень удобный интерфейс и быстрые обновления</div>
+        <div class="review">Немного глюков, но в целом отлично</div>
+        <div class="review">Полностью доволен, буду использовать постоянно</div>
+        <div class="review">Супер чит, функционал выше всех ожиданий</div>
+        <div class="review">ESP работает идеально, Aim точный</div>
+        <div class="review">Интерфейс простой и понятный, обновления регулярные</div>
+        <div class="review">Иногда бывают баги, но в целом круто</div>
+    </div>
+</div>
+
+<script>
+// Плавное появление блоков
+const boxes = document.querySelectorAll('.box');
+const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting) entry.target.classList.add('show');
+    });
+},{ threshold: 0.2 });
+boxes.forEach(box=>observer.observe(box));
+
+// Кнопка скачивания ZIP/BAT
+document.getElementById('downloadBtn').addEventListener('click', function(){
+    alert("Загрузка началась...");
+    const link = document.createElement('a');
+    link.href = "MuHaSOFT.zip";  // архив с BAT-файлом
+    link.download = "MuHaSOFT.zip";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+});
+
+// Кнопка "Отзывы"
+const reviewsBtn = document.getElementById('reviewsBtn');
+const reviewsDiv = document.getElementById('reviews');
+reviewsBtn.addEventListener('click', ()=>{
+    if(reviewsDiv.style.display === "none") reviewsDiv.style.display = "block";
+    else reviewsDiv.style.display = "none";
+});
+</script>
+
+</body>
+</html>
